@@ -10,7 +10,7 @@ html{
 
 body {
     font-family: "Montserrat", sans-serif;
-    background-image: url("/PROJECT/college.jpeg");
+    background-image: ("/PROJECT/college.jpeg");
     background-color: rgba(14, 2, 2, 0.637);
     background-repeat: no-repeat;
     background-size: cover;
@@ -98,7 +98,7 @@ ul li a:hover{
 }
 
 .student-container {
-    background-image: url('/PROJECT/student.jpeg');
+    background-image: url("/PROJECT/student.jpeg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
