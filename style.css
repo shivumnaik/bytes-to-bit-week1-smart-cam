@@ -1,12 +1,12 @@
-html{
+html {
     scroll-behavior: smooth;
 }
 
-*{
+* {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
 }
-
 
 body {
     font-family: "Montserrat", sans-serif;
@@ -15,42 +15,47 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+    background-position: center;
     position: relative;
 }
 
-nav{
+/* Navigation */
+nav {
     background-color: rgba(0, 0, 0, 0.705);
     backdrop-filter: blur(10px);
     color: white;
-    height: 4rem;
+    min-height: 4rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 4px;
+    padding: 10px 15px;
     position: sticky;
     top: 0;
     z-index: 2;
 }
 
-.nav-opt{
+.nav-opt {
     display: flex;
+    flex-wrap: wrap;
 }
 
-ul li{
+ul li {
     margin-left: 30px;
     list-style: none;
 }
-ul li a{
+
+ul li a {
     color: white;
     text-decoration: none;
-    transform: 0.3s;
+    transition: 0.3s;
 }
 
-ul li a:hover{
-    color: aqua
+ul li a:hover {
+    color: aqua;
 }
 
-.container{
+/* Hero Section */
+.container {
     min-height: 100vh;
     display: flex;
     flex-wrap: wrap;
@@ -60,36 +65,40 @@ ul li a:hover{
     background-position: center;
     background-size: cover;
     position: relative;
+    padding: 20px;
 }
 
-.container ::before{
+.container::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
-    width: 100;
+    width: 100%;
     height: 100%;
     background-color: rgba(14, 2, 2, 0.151);
+    pointer-events: none;
 }
 
-.card{
+.card {
+    position: relative;
+    z-index: 1;
     color: white;
     background-color: rgba(14, 80, 92, 0.102);
     backdrop-filter: blur(3px);
     border: 1px solid rgba(255, 255, 255, 0.135);
     padding: 40px;
-    width: 700px;
+    width: 100%;
+    max-width: 700px;
     text-align: center;
     border-radius: 1rem;
-
 }
 
-.card h1{
+.card h1 {
     font-size: 40px;
     padding: 20px;
 }
 
-.card p{
+.card p {
     font-size: 20px;
     line-height: 1.8;
     color: #ffffff;
@@ -97,12 +106,12 @@ ul li a:hover{
     text-shadow: 1px 1px 4px black;
 }
 
+/* Student Experience Section */
 .student-container {
     background-image: url("student.jpeg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-
     min-height: 500px;
     display: flex;
     justify-content: center;
@@ -111,15 +120,14 @@ ul li a:hover{
 }
 
 .student-card {
-    width: 700px;
+    width: 100%;
+    max-width: 700px;
     padding: 40px;
     text-align: center;
-
     background: transparent;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     color: white;
-    background: rgba(0, 0, 0, 0);
     border-radius: 0px;
 }
 
@@ -137,13 +145,7 @@ ul li a:hover{
     color: #c4fa2f;
 }
 
-@media(max-width: 800px){
-    .card{
-        width: 300px;
-    }
-}
-
-/*announcemnet*/
+/* Announcement Section */
 .announcement-section {
     padding: 10px;
     background: transparent;
@@ -162,10 +164,10 @@ ul li a:hover{
 
 .announcement-card {
     flex: 1;
-    background: rgba(255, 255, 255, 0);
-    padding: 22px;
+    background: rgba(3, 106, 138, 0.459);
+    padding: 25px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
     border-radius: 12px;
-    border: 1px solid #02050c;
     box-shadow: none;
     backdrop-filter: none;
     transition: 0.3s;
@@ -176,50 +178,10 @@ ul li a:hover{
     box-shadow: 0 6px 18px rgba(0,0,0,0.12);
 }
 
-.tag {
-    display: inline-block;
-    background: #e0ecff;
-    color: #2563eb;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 15px;
-}
-
-.announcement-card h3 {
-    font-size: 18px;
-    margin-bottom: 10px;
-    color: #222;
-}
-
-.date {
-    color: #2563eb;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.announcement-card p {
-    line-height: 1.6;
-    color: #555;
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .announcement-container {
-        flex-direction: column;
-    }
-}
-
-.announcement-card {
-    padding: 25px;
-    background: rgba(3, 106, 138, 0.459);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 12px;
-}
-
 .announcement-card h3 {
     color: rgb(0, 0, 0);
     font-size: 20px;
+    margin-bottom: 10px;
 }
 
 .announcement-card p {
@@ -231,9 +193,139 @@ ul li a:hover{
 .announcement-card .date {
     color: #fab906;
     font-weight: bolder;
+    font-size: 13px;
+    margin-bottom: 12px;
 }
 
 .tag {
-    font-weight: bold;
+    display: inline-block;
+    background: #e0ecff;
     color: #fab906;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    /* Navigation */
+    nav {
+        height: auto;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px 10px;
+    }
+
+    .nav-opt {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    ul li {
+        margin: 5px 8px;
+    }
+
+    ul li a {
+        font-size: 13px;
+    }
+
+    /* Hero Section */
+    .container {
+        min-height: 75vh;
+        padding: 20px 12px;
+        background-attachment: scroll;
+    }
+
+    .card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .card h1 {
+        font-size: 27px;
+        padding: 10px;
+    }
+
+    .card p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    /* Student Experience */
+    .student-container {
+        min-height: 400px;
+        padding: 20px 12px;
+        background-attachment: scroll;
+    }
+
+    .student-card {
+        width: 100%;
+        padding: 20px 10px;
+    }
+
+    .student-card h1 {
+        font-size: 27px;
+    }
+
+    .student-card p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    /* Announcements */
+    .announcement-section {
+        padding: 12px;
+    }
+
+    .announcement-section h2 {
+        font-size: 22px;
+    }
+
+    .announcement-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .announcement-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .announcement-card h3 {
+        font-size: 18px;
+    }
+
+    .announcement-card p {
+        font-size: 15px;
+    }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 400px) {
+
+    .card h1,
+    .student-card h1 {
+        font-size: 24px;
+    }
+
+    .card p,
+    .student-card p {
+        font-size: 15px;
+    }
+
+    ul li {
+        margin: 5px;
+    }
+
+    ul li a {
+        font-size: 12px;
+    }
 }
