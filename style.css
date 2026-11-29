@@ -1,331 +1,439 @@
-html {
-    scroll-behavior: smooth;
-}
-
+/* =========================================================
+   SAHYADRI COLLEGE WEBSITE - style.css
+   Colours used:
+   Dark green  #0B1F1C   (page background)
+   Card green  #14302B   (cards)
+   Amber       #F2B544   (buttons, highlights)
+   Cream       #F2EFE6   (text)
+   ========================================================= */
+ 
+/* ----- Basic reset: removes default spacing ----- */
 * {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
+ 
+/* Smooth scrolling when a menu link is clicked */
+html {
+  scroll-behavior: smooth;
+}
+ 
 body {
-    font-family: "Montserrat", sans-serif;
-    background-image: url("college.jpeg");
-    background-color: rgba(14, 2, 2, 0.637);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
-    position: relative;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background-color: #0B1F1C;
+  color: #F2EFE6;
+  line-height: 1.7;
 }
-
-/* Navigation */
+ 
+a {
+  color: #F2EFE6;
+  text-decoration: none;
+}
+ 
+/* ----- Shared styles for every section ----- */
+section {
+  padding: 96px 64px;
+}
+ 
+section h2 {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+ 
+section > p {
+  max-width: 640px;
+  margin-bottom: 48px;
+  font-size: 17px;
+}
+ 
+/* ----- Navigation bar ----- */
 nav {
-    background-color: rgba(0, 0, 0, 0.705);
-    backdrop-filter: blur(10px);
-    color: white;
-    min-height: 4rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 15px;
-    position: sticky;
-    top: 0;
-    z-index: 2;
+  display: flex;                    /* puts logo and links in a row */
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 64px;
+  background-color: rgba(11, 31, 28, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
-
-.nav-opt {
-    display: flex;
-    flex-wrap: wrap;
+ 
+.logo {
+  color: #F2B544;
+  letter-spacing: 3px;
+  font-size: 24px;
 }
-
-ul li {
-    margin-left: 30px;
-    list-style: none;
+ 
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 36px;
 }
-
-ul li a {
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
+ 
+nav a {
+  font-weight: 500;
 }
-
-ul li a:hover {
-    color: aqua;
+ 
+nav a:hover {
+  color: #F2B544;
 }
-
-/* Hero Section */
-.container {
-    min-height: 100vh;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    background-attachment: fixed;
-    background-position: center;
-    background-size: cover;
-    position: relative;
-    padding: 20px;
+ 
+/* ----- Hero section (uses college.jpeg as background) ----- */
+header {
+  min-height: 640px;
+  padding: 0 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background-image: linear-gradient(90deg, rgba(11, 31, 28, 0.92), rgba(11, 31, 28, 0.5)),
+                    url("college.jpeg");
+  background-color: #2C5A4E;        /* shown if the image is missing */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
-
-.container::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(14, 2, 2, 0.151);
-    pointer-events: none;
+ 
+header h1 {
+  font-size: 64px;
+  line-height: 1.1;
+  max-width: 720px;
+  margin-bottom: 24px;
 }
-
+ 
+header p {
+  max-width: 560px;
+  font-size: 19px;
+  margin-bottom: 36px;
+}
+ 
+/* ----- Buttons ----- */
+.button {
+  display: inline-block;
+  padding: 14px 32px;
+  background-color: #F2B544;
+  color: #0B1F1C;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border: 2px solid #F2B544;
+  border-radius: 999px;             
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+ 
+.button:hover {
+  transform: translateY(-3px);
+}
+ 
+.button.outline {
+  background-color: transparent;
+  color: #F2EFE6;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+ 
+/* ----- Student Experience section (uses student.jpeg) ----- */
+#about {
+  background-image: linear-gradient(rgba(11, 31, 28, 0.78), rgba(11, 31, 28, 0.78)),
+                    url("student.jpeg");
+  background-color: #3A6B5E;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+ 
+/* Glass effect: see-through box with blur */
+.glass-box {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 720px;
+}
+ 
+.glass-box h3 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+ 
+.tag-pill {
+  display: inline-block;
+  margin: 0 8px 12px 0;
+  padding: 8px 18px;
+  border: 1px solid #F2B544;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+ 
+/* ----- Cards (announcements and events) ----- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;                 
+  gap: 24px;
+}
+ 
 .card {
-    position: relative;
-    z-index: 1;
-    color: white;
-    background-color: rgba(14, 80, 92, 0.102);
-    backdrop-filter: blur(3px);
-    border: 1px solid rgba(255, 255, 255, 0.135);
-    padding: 40px;
-    width: 100%;
-    max-width: 700px;
-    text-align: center;
-    border-radius: 1rem;
+  flex: 1;
+  min-width: 260px;
+  background-color: #14302B;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 32px;
+  transition: transform 0.2s;       /* makes the hover effect smooth */
 }
-
-.card h1 {
-    font-size: 40px;
-    padding: 20px;
+ 
+.card:hover {
+  transform: translateY(-6px);
 }
-
-.card p {
-    font-size: 20px;
-    line-height: 1.8;
-    color: #ffffff;
-    font-weight: 500;
-    text-shadow: 1px 1px 4px black;
+ 
+.card h3 {
+  font-size: 22px;
+  margin: 20px 0 8px;
 }
-
-/* Student Experience Section */
-.student-container {
-    background-image: url("student.jpeg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    min-height: 500px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px;
+ 
+.label {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: #F2B544;
+  color: #0B1F1C;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 999px;
 }
-
-.student-card {
-    width: 100%;
-    max-width: 700px;
-    padding: 40px;
-    text-align: center;
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    color: white;
-    border-radius: 0px;
+ 
+.date {
+  color: #F2B544;
+  font-weight: 600;
+  font-size: 14px;
 }
-
-.student-card h1 {
-    font-weight: bold;
-    color: blue;
-    font-size: 40px;
-    margin-bottom: 20px;
+ 
+.darker {
+  background-color: #102A25;
 }
-
-.student-card p {
-    font-weight: bold;
-    font-size: 20px;
-    line-height: 1.8;
-    color: #c4fa2f;
+ 
+/* ----- Feedback section: "Your Voice Matters" ----- */
+#feedback {
+  background-image: linear-gradient(rgba(11, 31, 28, 0.88), rgba(11, 31, 28, 0.88)),
+                    repeating-linear-gradient(135deg, #2C5A4E 0 24px, #264C42 24px 48px);
 }
-
-/* Announcement Section */
-.announcement-section {
-    padding: 10px;
-    background: transparent;
+ 
+.feedback-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
 }
-
-.announcement-section h2 {
-    color: #ff0202;
-    background-color: rgba(0, 255, 255, 0);
-    font-weight: bolder;
+ 
+.steps {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
-
-.announcement-container {
-    display: flex;
-    gap: 20px;
+ 
+.step {
+  display: flex;
+  gap: 20px;
+  background-color: #14302B;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 24px;
+  transition: transform 0.2s, border-color 0.2s;
 }
-
-.announcement-card {
-    flex: 1;
-    background: rgba(3, 106, 138, 0.459);
-    padding: 25px;
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 12px;
-    box-shadow: none;
-    backdrop-filter: none;
-    transition: 0.3s;
+ 
+.step:hover {
+  transform: translateX(8px);
+  border-color: #F2B544;
 }
-
-.announcement-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+ 
+.step h3 {
+  font-size: 18px;
 }
-
-.announcement-card h3 {
-    color: rgb(0, 0, 0);
-    font-size: 20px;
-    margin-bottom: 10px;
+ 
+.step-number {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #F2B544;
+  color: #0B1F1C;
+  font-weight: 800;
+  text-align: center;
+  line-height: 44px;
 }
-
-.announcement-card p {
-    font-weight: bolder;
-    color: rgb(7, 5, 5);
-    line-height: 1.6;
+ 
+.demo-note {
+  border: 1px dashed #F2B544;
+  border-radius: 20px;
+  padding: 20px 24px;
+  font-size: 14px;
 }
-
-.announcement-card .date {
-    color: #fab906;
-    font-weight: bolder;
-    font-size: 13px;
-    margin-bottom: 12px;
+ 
+.form-box {
+  flex: 1.3 1 420px;
+  max-width: none;
 }
-
-.tag {
-    display: inline-block;
-    background: #e0ecff;
-    color: #fab906;
-    font-weight: bold;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 15px;
+ 
+/* Form fields */
+label {
+  display: block;
+  margin: 24px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
 }
-
-/* Mobile Responsive */
+ 
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #F2EFE6;
+  background-color: rgba(11, 31, 28, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+}
+ 
+input:focus,
+select:focus,
+textarea:focus,
+.star:focus,
+.button:focus {
+  outline: 2px solid #F2B544;
+  outline-offset: 2px;
+}
+ 
+/* Star rating */
+.star {
+  background: none;
+  border: none;
+  font-size: 38px;
+  color: #8FA39D;                   /* grey = not selected */
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+ 
+.star:hover {
+  transform: scale(1.2);
+}
+ 
+.star.active {
+  color: #F2B544;                   /* amber = selected */
+}
+ 
+#rating-text {
+  margin-left: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #F2B544;
+}
+ 
+/* Error messages (hidden until needed) */
+.error {
+  display: none;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFB4A6;
+}
+ 
+.error.show {
+  display: block;
+}
+ 
+form .button {
+  margin-top: 32px;
+  margin-right: 12px;
+}
+ 
+.small-note {
+  margin-top: 20px;
+  font-size: 12px;
+}
+ 
+/* Success message */
+#success-box p {
+  margin-bottom: 16px;
+}
+ 
+.summary {
+  background-color: rgba(11, 31, 28, 0.7);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  overflow-wrap: break-word;
+}
+ 
+.hidden {
+  display: none;
+}
+ 
+/* ----- Footer ----- */
+footer {
+  padding: 40px 64px;
+  text-align: center;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+ 
+/* =========================================================
+   RESPONSIVE DESIGN (media queries)
+   ========================================================= */
+ 
+/* Tablets and mobiles (768px and smaller) */
 @media (max-width: 768px) {
-
-    body {
-        background-attachment: scroll;
-    }
-
-    /* Navigation */
-    nav {
-        height: auto;
-        flex-direction: column;
-        justify-content: center;
-        gap: 12px;
-        padding: 15px 10px;
-    }
-
-    .nav-opt {
-        justify-content: center;
-        gap: 12px;
-    }
-
-    ul li {
-        margin: 5px 8px;
-    }
-
-    ul li a {
-        font-size: 13px;
-    }
-
-    /* Hero Section */
-    .container {
-        min-height: 75vh;
-        padding: 20px 12px;
-        background-attachment: scroll;
-    }
-
-    .card {
-        width: 100%;
-        padding: 20px;
-    }
-
-    .card h1 {
-        font-size: 27px;
-        padding: 10px;
-    }
-
-    .card p {
-        font-size: 16px;
-        line-height: 1.7;
-    }
-
-    /* Student Experience */
-    .student-container {
-        min-height: 400px;
-        padding: 20px 12px;
-        background-attachment: scroll;
-    }
-
-    .student-card {
-        width: 100%;
-        padding: 20px 10px;
-    }
-
-    .student-card h1 {
-        font-size: 27px;
-    }
-
-    .student-card p {
-        font-size: 16px;
-        line-height: 1.7;
-    }
-
-    /* Announcements */
-    .announcement-section {
-        padding: 12px;
-    }
-
-    .announcement-section h2 {
-        font-size: 22px;
-    }
-
-    .announcement-container {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .announcement-card {
-        width: 100%;
-        padding: 20px;
-    }
-
-    .announcement-card h3 {
-        font-size: 18px;
-    }
-
-    .announcement-card p {
-        font-size: 15px;
-    }
+  nav {
+    flex-direction: column;         
+    gap: 16px;
+    padding: 16px 24px;
+  }
+ 
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+ 
+  header,
+  section {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+ 
+  header h1 {
+    font-size: 40px;
+  }
+ 
+  section h2 {
+    font-size: 32px;
+  }
+ 
+  /* Fixed backgrounds do not work well on phones */
+  header,
+  #about {
+    background-attachment: scroll;
+  }
+ 
+  .glass-box {
+    padding: 24px;
+  }
 }
-
-/* Small Mobile Screens */
+ 
+/* Small mobiles (400px and smaller) */
 @media (max-width: 400px) {
-
-    .card h1,
-    .student-card h1 {
-        font-size: 24px;
-    }
-
-    .card p,
-    .student-card p {
-        font-size: 15px;
-    }
-
-    ul li {
-        margin: 5px;
-    }
-
-    ul li a {
-        font-size: 12px;
-    }
+  header h1 {
+    font-size: 32px;
+  }
+ 
+  .star {
+    font-size: 32px;
+  }
+ 
+  form .button {
+    width: 100%;
+    margin-right: 0;
+  }
 }

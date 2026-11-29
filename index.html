@@ -1,102 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahyadri College</title>
+
+  <!-- Google Font: Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Our own CSS file -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    </body>
-    <!-- navbar -->
-    <nav>
-        <h3>SAHYADRI</h3>
-        <ul class="nav-opt">
-            <li><a href="">Home</a></li>
-            <li><a href="">About</a></li>
-            <li><a href="#Announcement">Announcement</a></li>
-            <li><a href="">Events</a></li>
-            <li><a href="">Resources</a></li>
-        </ul>
-    </nav>    
 
-    <!-- Hero section -->
-     <div class="container">
-         <div class="card">
-             <h1>Welcome to Sahyadri</h1>
-               <p>A place where learning meets oppertunity, innovation meets imaginayion, and every student gets the chance to create their own success story.</p>
-        </div>  
-     </div>
+  <!-- ===== 1. NAVIGATION BAR ===== -->
+  <nav>
+    <h2 class="logo">SAHYADRI</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#announcement">Announcement</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+    </ul>
+  </nav>
 
-     <!-- student experience-->
-     <div class="student-container" style="background-image: url('student.jpeg');">
-         <div class="card student-card">
-             <h1>STUDENT EXPERIENCES</h1>
-               <p>A place where learning meets oppertunity, innovation meets imaginayion, and every student gets the chance to create their own success story. At Shayadri, every student experience someting unique. From the  excitement of the first day to working on projects, participating in events, building friendships, and discovering new opportunities, every moment becomes a part of a bigger journey.our students don't just learn inside classrooms; they grow through experiences, teamwork, creativity, and countless opportunities to explore their potential.
+  <!-- ===== 2. HERO SECTION ===== -->
+  <header id="home">
+    <h1>Learn. Innovate. Succeed at Sahyadri.</h1>
+    <p>
+      Welcome to Sahyadri College. A place of learning, opportunities
+      and innovation, where every student is supported on the way to success.
+    </p>
+    <a class="button" href="#about">Explore Student Life</a>
+  </header>
 
-Hear it from the people who make Sahyadri what it is  our students.</p>
-        </div>  
-     </div>
+  <!-- ===== 3. STUDENT EXPERIENCE SECTION ===== -->
+  <section id="about">
+    <h2>Student Experience</h2>
+    <p>
+      Life at Sahyadri goes beyond the classroom. Learn by doing, build
+      projects with your team, and grow through every event and friendship.
+    </p>
 
-     <!--College announcement-->
+    <div class="glass-box">
+      <h3>A day in student life</h3>
+      <span class="tag-pill">Classroom learning</span>
+      <span class="tag-pill">Project activities</span>
+      <span class="tag-pill">Events</span>
+      <span class="tag-pill">Teamwork</span>
+      <span class="tag-pill">Friendships</span>
+      <span class="tag-pill">Personal growth</span>
+    </div>
+  </section>
 
-     <section class="announcement-section" id="announcement">
-    <h2>COLLEGE ANNOUNCEMENT</h2>
+  <!-- ===== 4. ANNOUNCEMENTS SECTION ===== -->
+  <section id="announcement">
+    <h2>College Announcements</h2>
+    <p>Important updates for every student, all in one place.</p>
 
-    <div class="announcement-container">
+    <div class="cards">
+      <div class="card">
+        <span class="label">NOTICE</span>
+        <h3>Project Submission Notice</h3>
+        <p class="date">26 November 2026</p>
+        <p>Submit your project files before the deadline.</p>
+      </div>
 
-        <div class="announcement-card">
-            <span class="tag">Important</span>
-            <h3>Project Submission Notice</h3>
-            <p class="date">26 November 2026</p>
-            <p>All students must complete their semester projects and submit them before the deadline.</p>
+      <div class="card">
+        <span class="label">MEETING</span>
+        <h3>Project Review Meeting</h3>
+        <p class="date">28 November 2026</p>
+        <p>Teams will present progress and get feedback.</p>
+      </div>
+
+      <div class="card">
+        <span class="label">PRESENTATION</span>
+        <h3>Final Project Presentation</h3>
+        <p class="date">5 December 2026</p>
+        <p>Present your completed project to the panel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. EVENTS SECTION ===== -->
+  <section id="events" class="darker">
+    <h2>College Events</h2>
+    <p>Upcoming activities to join, cheer and enjoy.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="label">SPORTS</span>
+        <h3>Campus Olympics</h3>
+        <p>Sports competitions and team activities across the campus.</p>
+      </div>
+
+      <div class="card">
+        <span class="label">ENTERTAINMENT</span>
+        <h3>Film Showing</h3>
+        <p>A movie screening for a relaxed evening with friends.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. FEEDBACK PORTAL: "YOUR VOICE MATTERS" ===== -->
+  <section id="feedback">
+    <h2>Your Voice Matters</h2>
+    <p>
+      Share feedback, suggestions or concerns about college facilities and
+      campus activities. Thoughtful notes help everyone picture a better campus.
+    </p>
+
+    <div class="feedback-layout">
+
+      <!-- Left side: three simple steps -->
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <div>
+            <h3>Pick a category</h3>
+            <p>Tell us which part of campus life your note is about.</p>
+          </div>
         </div>
 
-        <div class="announcement-card">
-            <span class="tag">Meeting</span>
-            <h3>Project Review Meeting</h3>
-            <p class="date">28 November 2026</p>
-            <p>All project students must attend the review meeting with their project progress report.</p>
+        <div class="step">
+          <span class="step-number">2</span>
+          <div>
+            <h3>Rate your experience</h3>
+            <p>Choose from one to five stars.</p>
+          </div>
         </div>
 
-        <div class="announcement-card">
-            <span class="tag">Event</span>
-            <h3>Final Project Presentation</h3>
-            <p class="date">5 December 2026</p>
-            <p>Final project presentations will be held in the college auditorium. All students must participate.</p>
+        <div class="step">
+          <span class="step-number">3</span>
+          <div>
+            <h3>Write your thoughts</h3>
+            <p>Be specific and constructive. No login needed.</p>
+          </div>
         </div>
-     </div>
-</section>  
-    <!-- Events -->
-    <section class="announcement-section">
-    <h2>COLLEGE EVENTS</h2>
+
     
-     <div class="announcement-card">
-    <span class="tag">Sports Event</span>
-    <h3>Campus Olympics</h3>
-    <p class="date">Coming Soon</p>
-    <p>
-        Get ready for exciting sports competitions and team challenges.
-        Show your skills, teamwork and sportsmanship!
-    </p>
-</div>
+      </div>
 
-<!-- Film Showing -->
+      <!-- Right side: the feedback form -->
+      <div class="glass-box form-box">
 
-<div class="announcement-card">
-    <span class="tag">Entertainment</span>
-    <h3>Film Showing</h3>
-    <p class="date">Coming Soon</p>
-    <p>
-        Enjoy a wonderful movie experience with your friends.
-        Join us for an entertaining film screening and memorable moments!
-    </p>
-</div>
-</section>
+        <form id="feedback-form" novalidate>
+          <h3>Share your feedback</h3>
 
+          <!-- 1. Student name (optional) -->
+          <label for="student-name">Student name (optional)</label>
+          <input type="text" id="student-name" placeholder="Your name">
+
+          <!-- 2. Category -->
+          <label for="category">Feedback category *</label>
+          <select id="category">
+            <option value="">-- Choose a category --</option>
+            <option>College Facilities</option>
+            <option>Teaching &amp; Academics</option>
+            <option>Library</option>
+            <option>Laboratory</option>
+            <option>Sports &amp; Events</option>
+            <option>Other</option>
+          </select>
+          <p class="error" id="category-error">Please choose a category.</p>
+
+          <!-- 3. Star rating (the JavaScript file makes the stars clickable) -->
+          <label>Overall rating *</label>
+          <div id="stars">
+            <button type="button" class="star" data-value="1" aria-label="1 star">&#9733;</button>
+            <button type="button" class="star" data-value="2" aria-label="2 stars">&#9733;</button>
+            <button type="button" class="star" data-value="3" aria-label="3 stars">&#9733;</button>
+            <button type="button" class="star" data-value="4" aria-label="4 stars">&#9733;</button>
+            <button type="button" class="star" data-value="5" aria-label="5 stars">&#9733;</button>
+            <span id="rating-text">Click a star</span>
+          </div>
+          <p class="error" id="rating-error">Please select a star rating.</p>
+
+          <!-- 4. Feedback text -->
+          <label for="feedback-text">Your feedback or suggestion *</label>
+          <textarea id="feedback-text" rows="5" placeholder="What is working well, and what could be better?"></textarea>
+          <p class="error" id="text-error">Please write at least 10 characters.</p>
+
+          <!-- 5. Buttons -->
+          <button type="submit" class="button">Submit Feedback</button>
+          <button type="reset" class="button outline">Clear Form</button>
+
+      
+        </form>
+
+        <!-- Success message (hidden until the form is submitted correctly) -->
+        <div id="success-box" class="hidden">
+          <h3 id="thank-you">Thank you!</h3>
+          <p>
+            We are glad you took the time to share your thoughts. This is a demo,
+            so your feedback has not been saved or sent to college management.
+          </p>
+          <div class="summary" id="summary"></div>
+          <button type="button" class="button" id="send-another">Send Another Response</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. FOOTER (also the Resources link target) ===== -->
+  <footer id="resources">
+    <p>&copy; Sahyadri College Website</p>
+  </footer>
+
+ 
 </body>
 </html>
