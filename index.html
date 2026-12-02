@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sahyadri College</title>
-
+ 
   <!-- Google Font: Montserrat -->
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+ 
   <!-- Our own CSS file -->
   <link rel="stylesheet" href="style.css">
 </head>
-
+ 
 <body>
-
+ 
   <!-- ===== 1. NAVIGATION BAR ===== -->
-  <nav>
+  <nav aria-label="Main menu">
     <h2 class="logo">SAHYADRI</h2>
     <ul>
       <li><a href="#home">Home</a></li>
@@ -26,17 +26,17 @@
       <li><a href="#feedback">Feedback</a></li>
     </ul>
   </nav>
-
+ 
   <!-- ===== 2. HERO SECTION ===== -->
   <header id="home">
-    <h1>Learn. Innovate. Succeed at Sahyadri.</h1>
+    <h1>Welcome to My Smart Campus</h1>
     <p>
       Welcome to Sahyadri College. A place of learning, opportunities
       and innovation, where every student is supported on the way to success.
     </p>
     <a class="button" href="#about">Explore Student Life</a>
   </header>
-
+ 
   <!-- ===== 3. STUDENT EXPERIENCE SECTION ===== -->
   <section id="about">
     <h2>Student Experience</h2>
@@ -44,7 +44,7 @@
       Life at Sahyadri goes beyond the classroom. Learn by doing, build
       projects with your team, and grow through every event and friendship.
     </p>
-
+ 
     <div class="glass-box">
       <h3>A day in student life</h3>
       <span class="tag-pill">Classroom learning</span>
@@ -55,12 +55,12 @@
       <span class="tag-pill">Personal growth</span>
     </div>
   </section>
-
+ 
   <!-- ===== 4. ANNOUNCEMENTS SECTION ===== -->
   <section id="announcement">
     <h2>College Announcements</h2>
     <p>Important updates for every student, all in one place.</p>
-
+ 
     <div class="cards">
       <div class="card">
         <span class="label">NOTICE</span>
@@ -68,14 +68,14 @@
         <p class="date">26 November 2026</p>
         <p>Submit your project files before the deadline.</p>
       </div>
-
+ 
       <div class="card">
         <span class="label">MEETING</span>
         <h3>Project Review Meeting</h3>
         <p class="date">28 November 2026</p>
         <p>Teams will present progress and get feedback.</p>
       </div>
-
+ 
       <div class="card">
         <span class="label">PRESENTATION</span>
         <h3>Final Project Presentation</h3>
@@ -84,19 +84,19 @@
       </div>
     </div>
   </section>
-
+ 
   <!-- ===== 5. EVENTS SECTION ===== -->
   <section id="events" class="darker">
     <h2>College Events</h2>
     <p>Upcoming activities to join, cheer and enjoy.</p>
-
+ 
     <div class="cards">
       <div class="card">
         <span class="label">SPORTS</span>
         <h3>Campus Olympics</h3>
         <p>Sports competitions and team activities across the campus.</p>
       </div>
-
+ 
       <div class="card">
         <span class="label">ENTERTAINMENT</span>
         <h3>Film Showing</h3>
@@ -104,7 +104,7 @@
       </div>
     </div>
   </section>
-
+ 
   <!-- ===== 6. FEEDBACK PORTAL: "YOUR VOICE MATTERS" ===== -->
   <section id="feedback">
     <h2>Your Voice Matters</h2>
@@ -112,9 +112,9 @@
       Share feedback, suggestions or concerns about college facilities and
       campus activities. Thoughtful notes help everyone picture a better campus.
     </p>
-
+ 
     <div class="feedback-layout">
-
+ 
       <!-- Left side: three simple steps -->
       <div class="steps">
         <div class="step">
@@ -124,7 +124,7 @@
             <p>Tell us which part of campus life your note is about.</p>
           </div>
         </div>
-
+ 
         <div class="step">
           <span class="step-number">2</span>
           <div>
@@ -132,7 +132,7 @@
             <p>Choose from one to five stars.</p>
           </div>
         </div>
-
+ 
         <div class="step">
           <span class="step-number">3</span>
           <div>
@@ -140,23 +140,22 @@
             <p>Be specific and constructive. No login needed.</p>
           </div>
         </div>
-
-    
       </div>
-
+ 
       <!-- Right side: the feedback form -->
       <div class="glass-box form-box">
-
-        <form id="feedback-form" novalidate>
+ 
+        <!-- The browser checks the "required" fields for us (no JavaScript) -->
+        <form action="#thanks" method="get">
           <h3>Share your feedback</h3>
-
+ 
           <!-- 1. Student name (optional) -->
           <label for="student-name">Student name (optional)</label>
           <input type="text" id="student-name" placeholder="Your name">
-
-          <!-- 2. Category -->
+ 
+          <!-- 2. Category (required) -->
           <label for="category">Feedback category *</label>
-          <select id="category">
+          <select id="category" required>
             <option value="">-- Choose a category --</option>
             <option>College Facilities</option>
             <option>Teaching &amp; Academics</option>
@@ -165,52 +164,56 @@
             <option>Sports &amp; Events</option>
             <option>Other</option>
           </select>
-          <p class="error" id="category-error">Please choose a category.</p>
-
-          <!-- 3. Star rating (the JavaScript file makes the stars clickable) -->
-          <label>Overall rating *</label>
-          <div id="stars">
-            <button type="button" class="star" data-value="1" aria-label="1 star">&#9733;</button>
-            <button type="button" class="star" data-value="2" aria-label="2 stars">&#9733;</button>
-            <button type="button" class="star" data-value="3" aria-label="3 stars">&#9733;</button>
-            <button type="button" class="star" data-value="4" aria-label="4 stars">&#9733;</button>
-            <button type="button" class="star" data-value="5" aria-label="5 stars">&#9733;</button>
-            <span id="rating-text">Click a star</span>
+ 
+          <!-- 3. Star rating (required). Each star is a radio button.
+               They are written 5 to 1 on purpose: the CSS flips them back to 1 to 5. -->
+          <p class="field-title">Overall rating *</p>
+          <div class="rating">
+            <input type="radio" name="rating" id="star5" value="5" required>
+            <label for="star5" title="5 stars">&#9733;</label>
+ 
+            <input type="radio" name="rating" id="star4" value="4">
+            <label for="star4" title="4 stars">&#9733;</label>
+ 
+            <input type="radio" name="rating" id="star3" value="3">
+            <label for="star3" title="3 stars">&#9733;</label>
+ 
+            <input type="radio" name="rating" id="star2" value="2">
+            <label for="star2" title="2 stars">&#9733;</label>
+ 
+            <input type="radio" name="rating" id="star1" value="1">
+            <label for="star1" title="1 star">&#9733;</label>
           </div>
-          <p class="error" id="rating-error">Please select a star rating.</p>
-
-          <!-- 4. Feedback text -->
+ 
+          <!-- 4. Feedback text (required, at least 10 characters) -->
           <label for="feedback-text">Your feedback or suggestion *</label>
-          <textarea id="feedback-text" rows="5" placeholder="What is working well, and what could be better?"></textarea>
-          <p class="error" id="text-error">Please write at least 10 characters.</p>
-
+          <textarea id="feedback-text" rows="5" minlength="10" required placeholder="What is working well, and what could be better?"></textarea>
+ 
           <!-- 5. Buttons -->
-          <button type="submit" class="button">Submit Feedback</button>
-          <button type="reset" class="button outline">Clear Form</button>
-
-      
+          <div class="form-buttons">
+            <button type="submit" class="button">Submit Feedback</button>
+            <button type="reset" class="button outline">Clear Form</button>
+          </div>
         </form>
-
-        <!-- Success message (hidden until the form is submitted correctly) -->
-        <div id="success-box" class="hidden">
-          <h3 id="thank-you">Thank you!</h3>
+ 
+        <!-- Thank-you message: the CSS shows it after the form is submitted -->
+        <div id="thanks">
+          <h3>Thank you!</h3>
           <p>
             We are glad you took the time to share your thoughts. This is a demo,
             so your feedback has not been saved or sent to college management.
           </p>
-          <div class="summary" id="summary"></div>
-          <button type="button" class="button" id="send-another">Send Another Response</button>
+          <a class="button" href="#feedback">Send Another Response</a>
         </div>
-
+ 
       </div>
     </div>
   </section>
-
+ 
   <!-- ===== 7. FOOTER (also the Resources link target) ===== -->
   <footer id="resources">
     <p>&copy; Sahyadri College Website</p>
   </footer>
-
  
 </body>
 </html>
