@@ -24,6 +24,7 @@
       <li><a href="#events">Events</a></li>
       <li><a href="#resources">Resources</a></li>
       <li><a href="#feedback">Feedback</a></li>
+      <li><a href="#login">Login</a></li>
     </ul>
   </nav>
  
@@ -55,36 +56,67 @@
       <span class="tag-pill">Personal growth</span>
     </div>
   </section>
- 
+
+
   <!-- ===== 4. ANNOUNCEMENTS SECTION ===== -->
   <section id="announcement">
     <h2>College Announcements</h2>
     <p>Important updates for every student, all in one place.</p>
- 
-    <div class="cards">
-      <div class="card">
+
+    <!-- Search box and filter button (JavaScript makes them work) -->
+    <div class="tools">
+      <input type="search" id="search-box" aria-label="Search announcements" placeholder="Search announcements...">
+      <button type="button" id="important-filter" class="button outline" aria-pressed="false">Show only important</button>
+    </div>
+
+    <!-- Shown by JavaScript when nothing matches. "hidden" keeps it invisible until then. -->
+    <p id="no-results" hidden>No announcements match your search.</p>
+
+    <div class="cards" id="announcement-list">
+      <!-- data-important="yes" tells JavaScript this announcement is important -->
+      <div class="card announcement" data-important="yes">
         <span class="label">NOTICE</span>
+        <span class="badge">&#9733; Important</span>
         <h3>Project Submission Notice</h3>
-        <p class="date">26 November 2026</p>
+        <p class="date">14 january 2027</p>
         <p>Submit your project files before the deadline.</p>
+        <p class="details" hidden>
+          Full details: all project files must be submitted before the deadline.
+          Check that your files open correctly before you submit them.
+  
+        </p>
+        <button type="button" class="read-more" aria-expanded="false">Read more</button>
       </div>
- 
-      <div class="card">
+
+      <div class="card announcement" data-important="no">
         <span class="label">MEETING</span>
         <h3>Project Review Meeting</h3>
-        <p class="date">28 November 2026</p>
+        <p class="date">28 january 2027</p>
         <p>Teams will present progress and get feedback.</p>
+        <p class="details" hidden>
+          Full details: each team shows its progress and receives feedback
+          from the reviewers. Be ready to explain your work.
+          
+        </p>
+        <button type="button" class="read-more" aria-expanded="false">Read more</button>
       </div>
- 
-      <div class="card">
+
+      <div class="card announcement" data-important="yes">
         <span class="label">PRESENTATION</span>
+        <span class="badge">&#9733; Important</span>
         <h3>Final Project Presentation</h3>
-        <p class="date">5 December 2026</p>
+        <p class="date">5 february 2027</p>
         <p>Present your completed project to the panel.</p>
+        <p class="details" hidden>
+          Full details: present your finished project to the panel and be
+          ready to answer questions about it.
+        
+        </p>
+        <button type="button" class="read-more" aria-expanded="false">Read more</button>
       </div>
     </div>
   </section>
- 
+
   <!-- ===== 5. EVENTS SECTION ===== -->
   <section id="events" class="darker">
     <h2>College Events</h2>
@@ -209,11 +241,43 @@
       </div>
     </div>
   </section>
+
+
+   <!-- ===== 3B. LOGIN SECTION (Week 2: practice login, front-end only) ===== -->
+  <section id="login">
+    <h2>Student Login</h2>
+    <p>
+      This is a practice login for learning. Please do not use a real
+      password or personal information.
+    </p>
+
+    <div class="glass-box login-box">
+      <!-- novalidate: we show our OWN messages with JavaScript -->
+      <form id="login-form" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" autocomplete="off" placeholder= "Enter your name">
+
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input type="password" id="password" autocomplete="off" placeholder="Enter your password">
+          <button type="button" id="toggle-password" aria-label="Show password">Show</button>
+        </div>
+
+        <!-- JavaScript writes the message here (empty fields, success, ...) -->
+        <p id="login-message" role="alert"></p>
+
+        <button type="submit" class="button">Login</button>
+      </form>
+    </div>
+  </section>
+
  
   <!-- ===== 7. FOOTER (also the Resources link target) ===== -->
   <footer id="resources">
     <p>&copy; Sahyadri College Website</p>
   </footer>
+  <!-- Week 2: our JavaScript file -->
+  <script src="script.js" defer></script>
  
 </body>
 </html>
